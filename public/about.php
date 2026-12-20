@@ -47,9 +47,13 @@ Compilers:
 <ul>
     <li><strong>host</strong>: gcc 15.2</li>
     <li><strong>stage1</strong>:
-        clang compiled using host compiler (release build)</li>
+        clang compiled using host compiler (release build), along with
+        compiler-rt builtins, libc++, libc++abi, and libunwind (used by default
+        for stage2 and CTMark)</li>
     <li><strong>stage2</strong>:
-        clang compiled using stage1 compiler (release build with ThinLTO)</li>
+        clang compiled using stage1 compiler and libc++ (release build with
+        ThinLTO), along with bootstrapped compiler-rt builtins, libc++,
+        libc++abi, and libunwind</li>
 </ul>
 
 <p>
