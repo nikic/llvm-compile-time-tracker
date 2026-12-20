@@ -1,6 +1,9 @@
 cmake -GNinja -H./llvm-project/llvm -B/tmp/llvm-project-build-stage1 \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLVM_ENABLE_PROJECTS="clang;lld" \
+    -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind" \
+    -DLLVM_BUILTIN_TARGETS="default;aarch64-linux-gnu" \
+    -DLLVM_RUNTIME_TARGETS="default;aarch64-linux-gnu" \
     -DLLVM_TARGETS_TO_BUILD="X86;AArch64" \
     -DLLVM_BUILD_TOOLS=false \
     -DLLVM_INCLUDE_TESTS=false \
@@ -8,6 +11,25 @@ cmake -GNinja -H./llvm-project/llvm -B/tmp/llvm-project-build-stage1 \
     -DLLVM_APPEND_VC_REV=false \
     -DLLVM_CCACHE_BUILD=true \
     -DLLVM_BINUTILS_INCDIR=/usr/include \
+    -DCLANG_DEFAULT_CXX_STDLIB=libc++ \
+    -DCLANG_DEFAULT_RTLIB=compiler-rt \
+    -DCLANG_DEFAULT_UNWINDLIB=libunwind \
     -DCLANG_ENABLE_ARCMT=false \
     -DCLANG_ENABLE_STATIC_ANALYZER=false \
-    -DCLANG_ENABLE_CIR=false
+    -DCLANG_ENABLE_CIR=false \
+    -DCLANG_TOOL_CLANG_SCAN_DEPS_BUILD=false \
+    -DCOMPILER_RT_DEFAULT_TARGET_ONLY=true \
+    -DLIBCXX_ENABLE_STATIC=false \
+    -DLIBCXX_USE_COMPILER_RT=true \
+    -DLIBCXXABI_ENABLE_STATIC=false \
+    -DLIBCXXABI_USE_COMPILER_RT=true \
+    -DLIBUNWIND_ENABLE_STATIC=false \
+    -DLIBUNWIND_USE_COMPILER_RT=true \
+    -DBUILTINS_aarch64-linux-gnu_CMAKE_SYSTEM_NAME=Linux \
+    -DRUNTIMES_aarch64-linux-gnu_CMAKE_SYSTEM_NAME=Linux \
+    -DRUNTIMES_aarch64-linux-gnu_LIBCXX_ENABLE_STATIC=false \
+    -DRUNTIMES_aarch64-linux-gnu_LIBCXX_USE_COMPILER_RT=true \
+    -DRUNTIMES_aarch64-linux-gnu_LIBCXXABI_ENABLE_STATIC=false \
+    -DRUNTIMES_aarch64-linux-gnu_LIBCXXABI_USE_COMPILER_RT=true \
+    -DRUNTIMES_aarch64-linux-gnu_LIBUNWIND_ENABLE_STATIC=false \
+    -DRUNTIMES_aarch64-linux-gnu_LIBUNWIND_USE_COMPILER_RT=true

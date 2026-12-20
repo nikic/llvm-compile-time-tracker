@@ -178,7 +178,9 @@ function parseStage2Stats(array $stats, string $dir): array {
     $newNinjaLog = [];
     foreach ($ninjaLog as [$start, $end, $name]) {
         $file = $dir . '/' . $name;
-        $size = filesize($file);
+        // ExternalProject BUILD_ALWAYS stamp targets (e.g. builtins/runtimes)
+        // are recorded in .ninja_log without creating a file on disk.
+        $size = file_exists($file) ? filesize($file) : 0;
 
         $perfStatsFile = $file . '.time.perfstats';
         $instructions = 0;
